@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EpiLink | Patient History</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="mark-shield"></span>
+          <span class="mark-cross"></span>
+          <span class="mark-nodes"></span>
+        </span>
+        <div>
+          <h1>EpiLink</h1>
+          <p>Tracing Connections. Protecting Communities.</p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button class="ghost-button" type="button" onclick="goDashboard()">Dashboard</button>
+        <button id="logoutButton" class="icon-button" type="button" onclick="logoutHistory()">Logout</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="overview-band">
+        <div>
+          <span class="eyebrow">Patient History</span>
+          <h2>User Health Timeline</h2>
+        </div>
+        <button class="secondary-button" type="button" onclick="loadHistory()">Refresh</button>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Timeline</h2>
+            <p>Creates, updates, deletes, disease changes, recovery updates, and contact changes.</p>
+          </div>
+          <span id="historyCount" class="pill">0 entries</span>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="history.js"></script>
+</body>
+</html>

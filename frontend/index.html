@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EpiLink | Medical Graph Surveillance</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header id="appHeader" class="topbar">
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="mark-shield"></span>
+          <span class="mark-cross"></span>
+          <span class="mark-nodes"></span>
+        </span>
+        <div>
+          <h1>EpiLink</h1>
+          <p>Tracing Connections. Protecting Communities.</p>
+        </div>
+      </div>
+      <button id="logoutButton" class="icon-button hidden" type="button" onclick="logout()">Logout</button>
+    </header>
+
+    <main>
+      <section id="auth-view" class="auth-panel">
+        <div class="auth-card">
+          <div class="auth-logo" aria-hidden="true">
+            <span class="brand-mark large">
+              <span class="mark-shield"></span>
+              <span class="mark-cross"></span>
+              <span class="mark-nodes"></span>
+            </span>
+            <strong>EpiLink</strong>
+          </div>
+          <div class="auth-badge">Clinical access</div>
+          <h2 id="auth-title">Sign in</h2>
+          <p class="muted">Enter your credentials to access the system.</p>
+
+          <div class="auth-tabs" role="tablist">
+            <button id="loginTab" class="active" type="button" onclick="switchAuthMode('login')">Login</button>
+            <button id="registerTab" type="button" onclick="switchAuthMode('register')">Register</button>
+          </div>
+
+          <form id="authForm" class="stack-form">
+            <label>
+              Username
+              <input id="username" type="text" autocomplete="username" required />
+            </label>
+            <label>
+              Password
+              <input id="password" type="password" autocomplete="current-password" required />
+            </label>
+            <button id="authSubmit" class="primary-button" type="submit">Login</button>
+            <p id="authMessage" class="message-text"></p>
+          </form>
+        </div>
+      </section>
+
+      <section id="app-view" class="workspace hidden">
+        <section class="overview-band">
+          <div>
+            <span class="eyebrow">Live graph registry</span>
+            <h2>Patient and outbreak intelligence</h2>
+          </div>
+          <div class="hero-actions">
+            <button class="secondary-button" type="button" onclick="openVaccines()">Vaccine Registration</button>
+            <button class="secondary-button" type="button" onclick="openHistory()">History</button>
+            <button class="secondary-button" type="button" onclick="exportBackup()">Backup</button>
+          </div>
+        </section>
+
+        <section class="metric-grid">
+          <article class="metric-card">
+            <span>Total profiles</span>
+            <strong id="summaryTotal">0</strong>
+          </article>
+          <article class="metric-card alert">
+            <span>Infected</span>
+            <strong id="summaryInfected">0</strong>
+          </article>
+          <article class="metric-card calm">
+            <span>Recovered</span>
+            <strong id="summaryRecovered">0</strong>
+          </article>
+          <article class="metric-card warm">
+            <span>Contact links</span>
+            <strong id="summaryContacts">0</strong>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel form-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Patient profile</h2>
+                <p>Create, update, and link contacts by patient name.</p>
+              </div>
+              <button class="ghost-button" type="button" onclick="clearForm()">Clear</button>
+            </div>
+
+            <form id="patientForm" class="stack-form">
+              <input id="patientId" type="hidden" />
+              <label>Full name<input id="fullname" type="text" required /></label>
+              <div class="split-row">
+                <label>Age<input id="age" type="number" min="0" required /></label>
+                <label>
+                  Gender
+                  <select id="gender">
+                    <option>Female</option>
+                    <option>Male</option>
+                    <option>Other</option>
+                    <option>Prefer not to say</option>
+                  </select>
+                </label>
+              </div>
+              <label>
+                Status
+                <select id="status">
+                  <option>Healthy</option>
+                  <option>Infected</option>
+                  <option>Recovered</option>
+                  <option>Under Observation</option>
+                </select>
+              </label>
+              <label>Disease<input id="disease" type="text" placeholder="Influenza, Dengue, Covid-19" /></label>
+              <label>Location<input id="location" type="text" placeholder="Ward A, City Clinic, Barangay 1" /></label>
+              <label>Contacts<input id="contacts" type="text" placeholder="Comma-separated patient names" /></label>
+              <button id="savePatientButton" class="primary-button" type="submit">Save patient</button>
+              <p id="formMessage" class="message-text"></p>
+            </form>
+          </article>
+
+          <article class="panel roster-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Patient roster</h2>
+                <p>Search across names, disease, location, status, and contacts.</p>
+              </div>
+              <span id="resultCount" class="pill">0 records</span>
+            </div>
+            <div class="search-box">
+              <input id="search" type="search" placeholder="Search the clinical graph" />
+            </div>
+            <div id="patientList" class="patient-list"></div>
+          </article>
+        </section>
+
+        <section class="visual-grid">
+          <article class="panel chart-panel">
+            <div class="panel-header">
+              <h2>Status overview</h2>
+            </div>
+            <canvas id="statusChart"></canvas>
+          </article>
+          <article class="panel chart-panel">
+            <div class="panel-header">
+              <h2>Top diseases</h2>
+            </div>
+            <canvas id="diseaseChart"></canvas>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <div id="patientModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="patientModalTitle">
+      <article class="modal-panel">
+        <div class="modal-header">
+          <div>
+            <span id="patientModalStatus" class="status-chip">Status</span>
+            <h2 id="patientModalTitle">Patient details</h2>
+          </div>
+          <button class="ghost-button icon-only" type="button" onclick="closePatientModal()" aria-label="Close patient details">x</button>
+        </div>
+        <div id="patientModalBody" class="detail-grid"></div>
+      </article>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

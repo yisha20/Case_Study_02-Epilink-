@@ -1,0 +1,1913 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #17324d;
+  background: #f4fbfb;
+  font-size: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(205, 247, 237, 0.8), rgba(250, 247, 255, 0.9) 42%, rgba(237, 248, 255, 0.95)),
+    #f4fbfb;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  min-height: 42px;
+}
+
+.page-shell {
+  width: min(1220px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 22px 0 40px;
+}
+
+.topbar,
+.overview-band,
+.panel-header,
+.patient-card-top,
+.card-actions,
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar {
+  margin-bottom: 22px;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.5), transparent 25%),
+    linear-gradient(145deg, #0bb8a5 0%, #2368d8 100%);
+  color: white;
+  box-shadow: 0 14px 34px rgba(36, 123, 255, 0.22), 0 8px 18px rgba(33, 184, 167, 0.2);
+}
+
+.brand-mark::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+}
+
+.mark-shield {
+  position: absolute;
+  width: 25px;
+  height: 30px;
+  border-radius: 10px 10px 14px 14px;
+  background: rgba(255, 255, 255, 0.96);
+  clip-path: polygon(50% 0, 92% 15%, 84% 78%, 50% 100%, 16% 78%, 8% 15%);
+  box-shadow: 0 8px 18px rgba(5, 31, 50, 0.16);
+}
+
+.mark-cross {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  z-index: 2;
+}
+
+.mark-cross::before,
+.mark-cross::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 999px;
+  background: #147b7d;
+  transform: translate(-50%, -50%);
+}
+
+.mark-cross::before {
+  width: 15px;
+  height: 4px;
+}
+
+.mark-cross::after {
+  width: 4px;
+  height: 15px;
+}
+
+.mark-nodes {
+  position: absolute;
+  inset: 9px;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 0% 18%, #dffff8 0 3px, transparent 4px),
+    radial-gradient(circle at 100% 76%, #dffff8 0 3px, transparent 4px),
+    linear-gradient(138deg, transparent 45%, rgba(223, 255, 248, 0.9) 46%, rgba(223, 255, 248, 0.9) 54%, transparent 55%);
+  opacity: 0.95;
+}
+
+.brand-mark.large {
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  transform: scale(1);
+}
+
+.auth-logo {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 20px;
+}
+
+.auth-logo strong {
+  color: #17324d;
+  font-size: 1.55rem;
+  letter-spacing: 0;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+.brand-lockup h1 {
+  margin-bottom: 2px;
+  font-size: 1.45rem;
+  letter-spacing: 0;
+}
+
+.brand-lockup p,
+.muted,
+.panel-header p,
+.patient-card p,
+.metric-card span {
+  margin-bottom: 0;
+  color: #5d788d;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.auth-panel {
+  min-height: calc(100vh - 120px);
+  display: grid;
+  place-items: center;
+}
+
+.auth-card,
+.panel,
+.metric-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(87, 112, 131, 0.16);
+  box-shadow: 0 20px 55px rgba(56, 89, 111, 0.12);
+}
+
+.auth-card {
+  width: min(440px, 100%);
+  border-radius: 8px;
+  padding: 28px;
+}
+
+.auth-badge,
+.eyebrow,
+.pill {
+  display: inline-flex;
+  width: max-content;
+  align-items: center;
+  border-radius: 999px;
+  background: #e5fbf5;
+  color: #247b7b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 7px 11px;
+}
+
+.auth-card h2,
+.overview-band h2,
+.panel h2 {
+  letter-spacing: 0;
+}
+
+.auth-card h2 {
+  margin: 16px 0 8px;
+  font-size: 1.8rem;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 22px 0;
+  padding: 5px;
+  border-radius: 8px;
+  background: #edf7f8;
+}
+
+.auth-tabs button,
+.ghost-button,
+.secondary-button,
+.primary-button,
+.danger-button,
+.icon-button {
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.auth-tabs button {
+  background: transparent;
+  color: #577083;
+}
+
+.auth-tabs button.active {
+  background: white;
+  color: #17324d;
+  box-shadow: 0 6px 16px rgba(23, 50, 77, 0.08);
+}
+
+.stack-form {
+  display: grid;
+  gap: 14px;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: #31536a;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #c8dbe5;
+  border-radius: 8px;
+  background: #fbfefe;
+  color: #17324d;
+  padding: 11px 13px;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(56, 163, 165, 0.18);
+}
+
+.primary-button {
+  background: #247b7b;
+  color: white;
+  padding: 11px 16px;
+}
+
+.secondary-button {
+  background: #e7f8f8;
+  color: #1f6868;
+  padding: 11px 16px;
+}
+
+.ghost-button,
+.icon-button {
+  background: white;
+  color: #31536a;
+  border: 1px solid #c8dbe5;
+  padding: 10px 14px;
+}
+
+.danger-button {
+  background: #ffe8eb;
+  color: #b33d4b;
+  padding: 10px 14px;
+}
+
+.message-text {
+  min-height: 20px;
+  margin: 0;
+  color: #247b7b;
+  font-size: 0.9rem;
+}
+
+.message-text.error {
+  color: #b33d4b;
+}
+
+.workspace {
+  display: grid;
+  gap: 18px;
+}
+
+.overview-band {
+  position: relative;
+  overflow: hidden;
+  min-height: 150px;
+  border-radius: 8px;
+  padding: 26px;
+  background:
+    linear-gradient(90deg, rgba(3, 20, 31, 0.88), rgba(8, 58, 65, 0.62) 56%, rgba(8, 58, 65, 0.2)),
+    url("assets/pathogen-hero.jpg");
+  background-position: center;
+  background-size: cover;
+  border: 1px solid rgba(87, 112, 131, 0.14);
+  box-shadow: 0 20px 58px rgba(13, 67, 77, 0.2);
+}
+
+.overview-band h2 {
+  position: relative;
+  z-index: 1;
+  color: #ffffff;
+  margin: 8px 0 0;
+  font-size: clamp(1.45rem, 2.4vw, 2.25rem);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.32);
+}
+
+.overview-band .eyebrow {
+  position: relative;
+  z-index: 1;
+  background: rgba(229, 251, 245, 0.92);
+}
+
+.overview-band .hero-actions {
+  position: relative;
+  z-index: 1;
+}
+
+.metric-grid,
+.content-grid,
+.visual-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.metric-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.metric-card {
+  border-radius: 8px;
+  padding: 20px;
+  border-left: 5px solid #38a3a5;
+}
+
+.metric-card.alert {
+  border-left-color: #ef767a;
+}
+
+.metric-card.calm {
+  border-left-color: #57cc99;
+}
+
+.metric-card.warm {
+  border-left-color: #f9c74f;
+}
+
+.metric-card strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 2.15rem;
+  line-height: 1;
+}
+
+.content-grid {
+  grid-template-columns: minmax(300px, 0.9fr) minmax(420px, 1.4fr);
+  align-items: start;
+}
+
+.visual-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.panel {
+  border-radius: 8px;
+  padding: 22px;
+}
+
+.panel-header {
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.panel-header h2 {
+  margin-bottom: 5px;
+  font-size: 1.08rem;
+}
+
+.split-row {
+  display: grid;
+  grid-template-columns: 0.7fr 1fr;
+  gap: 12px;
+}
+
+.search-box {
+  margin-bottom: 14px;
+}
+
+.patient-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 10px;
+  max-height: 460px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.patient-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  aspect-ratio: 1 / 1;
+  min-height: 148px;
+  border: 1px solid #dbe9ee;
+  border-radius: 8px;
+  background: #fbfefe;
+  padding: 14px;
+  text-align: center;
+}
+
+.patient-card h3 {
+  margin-bottom: 0;
+  font-size: 1rem;
+  width: 100%;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  text-overflow: ellipsis;
+}
+
+.patient-card-top {
+  min-width: 0;
+  width: 100%;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.patient-card .card-actions {
+  width: 100%;
+  justify-content: center;
+  gap: 7px;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.status-chip {
+  background: #def7ec;
+  color: #287456;
+  white-space: nowrap;
+}
+
+.status-chip.infected {
+  background: #ffe2e6;
+  color: #b33d4b;
+}
+
+.status-chip.recovered {
+  background: #def7ec;
+  color: #287456;
+}
+
+.status-chip.under-observation {
+  background: #fff4d7;
+  color: #946515;
+}
+
+.icon-only {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  font-size: 1rem;
+}
+
+.icon-only img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(9, 31, 45, 0.48);
+}
+
+.modal-panel {
+  width: min(560px, 100%);
+  border: 1px solid rgba(87, 112, 131, 0.16);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 24px 70px rgba(9, 31, 45, 0.28);
+  padding: 22px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.modal-header h2 {
+  margin: 10px 0 0;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.detail-item {
+  display: grid;
+  gap: 6px;
+  border-radius: 8px;
+  background: #f0f8fa;
+  padding: 12px;
+}
+
+.detail-item span {
+  color: #5d788d;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.detail-item strong {
+  color: #17324d;
+  line-height: 1.35;
+}
+
+.chart-panel {
+  height: 380px;
+}
+
+.chart-panel canvas {
+  width: 100% !important;
+  height: 300px !important;
+}
+
+.empty-state {
+  border: 1px dashed #b9d3dc;
+  border-radius: 8px;
+  color: #5d788d;
+  padding: 28px 14px;
+  text-align: center;
+}
+
+.hero-actions {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.history-list {
+  position: relative;
+  display: grid;
+  gap: 16px;
+}
+
+.history-list::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: #d6eaef;
+}
+
+.history-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 14px;
+}
+
+.history-marker {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: #247b7b;
+  color: white;
+  font-size: 1.35rem;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(36, 123, 123, 0.18);
+}
+
+.history-item.update .history-marker {
+  background: #247bff;
+}
+
+.history-item.delete .history-marker {
+  background: #b33d4b;
+}
+
+.history-content {
+  border: 1px solid #dbe9ee;
+  border-radius: 8px;
+  background: #fbfefe;
+  padding: 16px;
+}
+
+.history-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.history-heading h3 {
+  margin: 8px 0 0;
+  font-size: 1.05rem;
+}
+
+.history-heading time,
+.history-content small {
+  color: #6f8798;
+  font-size: 0.84rem;
+}
+
+.history-content p {
+  color: #31536a;
+  line-height: 1.5;
+}
+
+.vaccine-band {
+  background:
+    linear-gradient(90deg, rgba(3, 20, 31, 0.88), rgba(10, 85, 78, 0.65) 56%, rgba(15, 90, 110, 0.28)),
+    url("assets/pathogen-hero.jpg");
+  background-position: center;
+  background-size: cover;
+}
+
+.vaccine-content {
+  grid-template-columns: minmax(320px, 0.95fr) minmax(460px, 1.35fr);
+}
+
+.photo-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 58px;
+  border: 1px dashed #b9d3dc;
+  border-radius: 8px;
+  background: #f7fcfd;
+  color: #5d788d;
+  padding: 10px;
+}
+
+.photo-preview img {
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.vaccine-folders {
+  display: grid;
+  gap: 12px;
+  max-height: 650px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.vaccine-folder {
+  border: 1px solid #dbe9ee;
+  border-radius: 8px;
+  background: #fbfefe;
+  overflow: hidden;
+}
+
+.folder-heading {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: #edf8fa;
+  color: #17324d;
+  padding: 12px 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.folder-heading strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.folder-heading span:last-child {
+  color: #5d788d;
+  font-size: 0.86rem;
+}
+
+.folder-icon {
+  position: relative;
+  width: 30px;
+  height: 23px;
+  border-radius: 5px;
+  background: #f9c74f;
+  box-shadow: inset 0 -7px 0 rgba(0, 0, 0, 0.06);
+}
+
+.folder-icon::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: -5px;
+  width: 13px;
+  height: 7px;
+  border-radius: 4px 4px 0 0;
+  background: #ffd875;
+}
+
+.folder-records {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+}
+
+.vaccine-record {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #e1edf1;
+  border-radius: 8px;
+  background: white;
+  padding: 10px;
+}
+
+.vaccine-record img {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.vaccine-record h3 {
+  margin-bottom: 3px;
+  font-size: 0.98rem;
+}
+
+.vaccine-record p {
+  margin: 0;
+  color: #5d788d;
+  font-size: 0.86rem;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.vaccine-modal {
+  width: min(980px, 100%);
+  max-height: min(92vh, 920px);
+  overflow: auto;
+}
+
+.card-preview-zone {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.vaccine-card-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.vax-card {
+  min-height: 245px;
+  border: 1px solid #bdd6df;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 14px 35px rgba(23, 50, 77, 0.12);
+}
+
+.vax-card-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #247b7b;
+  color: white;
+  padding: 13px 16px;
+}
+
+.vax-card-banner span {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.vax-card-main {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 14px;
+  padding: 16px;
+}
+
+.vax-card-main h3 {
+  margin-bottom: 8px;
+  font-size: 1.25rem;
+}
+
+.vax-card-main p {
+  margin-bottom: 7px;
+  color: #31536a;
+}
+
+.vax-photo {
+  width: 112px;
+  height: 132px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid #dbe9ee;
+}
+
+.vax-card-back dl {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 16px;
+}
+
+.vax-card-back div {
+  display: grid;
+  grid-template-columns: 0.55fr 1fr;
+  gap: 10px;
+  border-bottom: 1px solid #e2eef2;
+  padding-bottom: 8px;
+}
+
+.vax-card-back dt {
+  color: #5d788d;
+  font-weight: 700;
+}
+
+.vax-card-back dd {
+  margin: 0;
+  color: #17324d;
+  overflow-wrap: anywhere;
+}
+
+.qr-panel {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  border: 1px dashed #b9d3dc;
+  border-radius: 8px;
+  background: #f7fcfd;
+  padding: 16px;
+}
+
+.qr-panel img {
+  width: 180px;
+  height: 180px;
+}
+
+.qr-panel p {
+  margin: 0;
+  color: #5d788d;
+  text-align: center;
+}
+
+.qr-panel small {
+  color: #718493;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.digital-card-only {
+  min-height: 100vh;
+  background:
+    linear-gradient(145deg, rgba(231, 252, 246, 0.98), rgba(255, 246, 250, 0.96) 52%, rgba(238, 248, 255, 0.98)),
+    #f8fcfc;
+}
+
+.digital-card-only .page-shell {
+  width: min(920px, calc(100% - 24px));
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 18px 0;
+}
+
+.digital-card-view {
+  width: 100%;
+}
+
+.digital-card-shell {
+  width: 100%;
+}
+
+.digital-card-only .card-preview-zone {
+  margin-top: 0;
+}
+
+.digital-card-only .vaccine-card-pair {
+  grid-template-columns: 1fr;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.digital-card-only .vax-card {
+  min-height: auto;
+}
+
+.history-facts,
+.change-grid {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.history-facts {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.history-facts span,
+.change-row {
+  border-radius: 8px;
+  background: #f0f8fa;
+  color: #42677c;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+}
+
+.change-row {
+  display: grid;
+  grid-template-columns: 0.7fr 1fr 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.change-row.changed {
+  background: #fff8e8;
+  color: #73551d;
+}
+
+.status-chip.create,
+.status-chip.update,
+.status-chip.delete {
+  color: white;
+}
+
+.status-chip.create {
+  background: #247b7b;
+}
+
+.status-chip.update {
+  background: #247bff;
+}
+
+.status-chip.delete {
+  background: #b33d4b;
+}
+
+/* Soft clinical refresh */
+:root {
+  --ink: #213447;
+  --muted: #6f8190;
+  --surface: rgba(255, 255, 255, 0.94);
+  --surface-strong: #ffffff;
+  --line: #d9e8ea;
+  --line-strong: #bed8dc;
+  --mint: #67c9bd;
+  --mint-dark: #27877d;
+  --blue: #6aa9e8;
+  --rose: #f28aa6;
+  --peach: #ffd7ba;
+  --honey: #f7c96b;
+  --wash: #f7fcfb;
+  color: var(--ink);
+  background: #f7fbfb;
+}
+
+body {
+  background:
+    linear-gradient(140deg, rgba(224, 248, 242, 0.92) 0%, rgba(255, 246, 249, 0.9) 48%, rgba(236, 247, 255, 0.94) 100%),
+    #f7fbfb;
+}
+
+.page-shell {
+  width: min(1240px, calc(100% - 36px));
+  padding-top: 24px;
+}
+
+.topbar {
+  border: 1px solid rgba(190, 216, 220, 0.72);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 16px 42px rgba(63, 103, 118, 0.1);
+  padding: 12px 14px;
+  backdrop-filter: blur(14px);
+}
+
+.brand-mark {
+  border-radius: 8px;
+  background:
+    linear-gradient(145deg, rgba(103, 201, 189, 0.98), rgba(106, 169, 232, 0.98));
+  box-shadow: 0 12px 24px rgba(52, 134, 151, 0.18);
+}
+
+.brand-mark.large {
+  border-radius: 8px;
+}
+
+.brand-lockup h1,
+.auth-logo strong,
+.overview-band h2,
+.panel h2,
+.patient-card h3,
+.vaccine-record h3 {
+  color: var(--ink);
+}
+
+.brand-lockup p,
+.muted,
+.panel-header p,
+.patient-card p,
+.metric-card span,
+.vaccine-record p,
+.history-heading time,
+.history-content small {
+  color: var(--muted);
+}
+
+.auth-card,
+.panel,
+.metric-card,
+.history-content,
+.patient-card,
+.vaccine-folder,
+.vaccine-record,
+.modal-panel,
+.vax-card {
+  background: var(--surface);
+  border-color: rgba(190, 216, 220, 0.84);
+  box-shadow: 0 16px 38px rgba(58, 100, 117, 0.09);
+}
+
+.auth-card,
+.panel,
+.metric-card,
+.patient-card,
+.modal-panel,
+.history-content,
+.vaccine-folder,
+.vaccine-record,
+.empty-state,
+.detail-item,
+.photo-preview,
+.qr-panel,
+.vax-card {
+  border-radius: 8px;
+}
+
+.overview-band {
+  min-height: 156px;
+  background:
+    linear-gradient(90deg, rgba(24, 59, 73, 0.9), rgba(39, 135, 125, 0.58) 58%, rgba(242, 138, 166, 0.18)),
+    url("assets/pathogen-hero.jpg");
+  border-color: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 18px 42px rgba(49, 105, 118, 0.16);
+}
+
+.overview-band h2 {
+  color: #ffffff;
+}
+
+.auth-badge,
+.eyebrow,
+.pill,
+.status-chip {
+  background: #e9faf5;
+  color: var(--mint-dark);
+}
+
+.auth-tabs {
+  background: #edf7f5;
+}
+
+.auth-tabs button.active {
+  color: var(--mint-dark);
+}
+
+input,
+select,
+textarea {
+  border-color: var(--line);
+  background: #ffffff;
+  color: var(--ink);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #9cafb8;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus {
+  box-shadow: 0 0 0 4px rgba(103, 201, 189, 0.2);
+}
+
+.primary-button {
+  background: linear-gradient(135deg, var(--mint-dark), #3aa79a);
+  box-shadow: 0 10px 22px rgba(39, 135, 125, 0.18);
+}
+
+.secondary-button {
+  background: #eaf8f6;
+  color: var(--mint-dark);
+}
+
+.ghost-button,
+.icon-button {
+  background: #ffffff;
+  color: #416071;
+  border-color: var(--line);
+}
+
+.danger-button {
+  background: #fff0f3;
+  color: #bd4f68;
+}
+
+.metric-card {
+  border-left: 0;
+  border-top: 5px solid var(--mint);
+}
+
+.metric-card.alert {
+  border-top-color: var(--rose);
+}
+
+.metric-card.calm {
+  border-top-color: #78d7a9;
+}
+
+.metric-card.warm {
+  border-top-color: var(--honey);
+}
+
+.metric-card strong {
+  color: #284a5e;
+}
+
+.detail-item,
+.history-facts span,
+.change-row,
+.photo-preview,
+.qr-panel {
+  background: var(--wash);
+}
+
+.patient-card,
+.vaccine-record {
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+
+.patient-card:hover,
+.vaccine-record:hover {
+  border-color: var(--line-strong);
+  box-shadow: 0 18px 42px rgba(58, 100, 117, 0.13);
+  transform: translateY(-2px);
+}
+
+.status-chip.infected {
+  background: #ffe9ef;
+  color: #b9445d;
+}
+
+.status-chip.recovered {
+  background: #e9faf5;
+  color: #287456;
+}
+
+.status-chip.under-observation {
+  background: #fff6de;
+  color: #8d681d;
+}
+
+.history-marker,
+.status-chip.create,
+.vax-card-banner {
+  background: var(--mint-dark);
+}
+
+.history-item.update .history-marker,
+.status-chip.update {
+  background: var(--blue);
+}
+
+.history-item.delete .history-marker,
+.status-chip.delete {
+  background: #c85c74;
+}
+
+.vaccine-band {
+  background:
+    linear-gradient(90deg, rgba(24, 59, 73, 0.9), rgba(103, 201, 189, 0.56) 58%, rgba(255, 215, 186, 0.2)),
+    url("assets/pathogen-hero.jpg");
+  background-position: center;
+  background-size: cover;
+}
+
+.folder-heading {
+  background: #f0faf8;
+}
+
+.folder-icon {
+  background: var(--honey);
+}
+
+.folder-icon::before {
+  background: #ffe28f;
+}
+
+.vax-card-front .vax-card-banner {
+  background: linear-gradient(135deg, var(--mint-dark), var(--blue));
+}
+
+.vax-card-back .vax-card-banner {
+  background: linear-gradient(135deg, #476b80, var(--rose));
+}
+
+/* Cute, clean, catchy polish */
+:root {
+  --ink: #26384a;
+  --muted: #718493;
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-strong: #ffffff;
+  --line: #dbe9ed;
+  --line-strong: #b9d8df;
+  --mint: #78dcca;
+  --mint-dark: #2d8f86;
+  --blue: #79b7f2;
+  --rose: #f49ab4;
+  --peach: #ffd8c7;
+  --honey: #ffd66e;
+  --lavender: #d8ccff;
+  --wash: #f8fcfc;
+}
+
+body {
+  background:
+    linear-gradient(140deg, rgba(231, 252, 246, 0.96) 0%, rgba(255, 246, 250, 0.94) 45%, rgba(238, 248, 255, 0.98) 100%),
+    #f8fcfc;
+}
+
+.topbar {
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 18px 44px rgba(91, 134, 146, 0.12);
+}
+
+.brand-mark {
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.7), transparent 24%),
+    linear-gradient(145deg, #78dcca 0%, #79b7f2 62%, #d8ccff 100%);
+}
+
+.auth-card,
+.panel,
+.metric-card,
+.patient-card,
+.history-content,
+.vaccine-folder,
+.vaccine-record,
+.modal-panel,
+.vax-card {
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 18px 46px rgba(66, 111, 129, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+}
+
+.auth-card,
+.panel,
+.modal-panel {
+  padding: 24px;
+}
+
+.overview-band {
+  min-height: 164px;
+  border: 1px solid rgba(255, 255, 255, 0.64);
+  background:
+    linear-gradient(90deg, rgba(37, 70, 82, 0.9), rgba(45, 143, 134, 0.62) 52%, rgba(244, 154, 180, 0.24)),
+    url("assets/pathogen-hero.jpg");
+}
+
+.overview-band::after {
+  content: "";
+  position: absolute;
+  inset: auto 22px 18px auto;
+  width: 86px;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.32);
+  box-shadow: -44px -28px 0 rgba(255, 255, 255, 0.16);
+}
+
+.auth-badge,
+.eyebrow,
+.pill,
+.status-chip {
+  border: 1px solid rgba(120, 220, 202, 0.35);
+  background: #effcf8;
+  color: var(--mint-dark);
+  box-shadow: 0 7px 18px rgba(74, 156, 149, 0.08);
+}
+
+.auth-tabs {
+  background: #f0f8f8;
+  border: 1px solid #dcecee;
+}
+
+.auth-tabs button.active {
+  background: #ffffff;
+  color: var(--mint-dark);
+}
+
+label {
+  color: #426172;
+}
+
+input,
+select,
+textarea {
+  border: 1px solid #d7e8ec;
+  background: rgba(255, 255, 255, 0.94);
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--line-strong);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--mint);
+  box-shadow: 0 0 0 4px rgba(120, 220, 202, 0.22);
+}
+
+button {
+  transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+.primary-button {
+  background: linear-gradient(135deg, #2d8f86, #58bcae);
+  box-shadow: 0 12px 24px rgba(45, 143, 134, 0.2);
+}
+
+.primary-button:hover {
+  box-shadow: 0 16px 30px rgba(45, 143, 134, 0.24);
+}
+
+.secondary-button {
+  border: 1px solid rgba(120, 220, 202, 0.36);
+  background: #effcf8;
+  color: var(--mint-dark);
+}
+
+.ghost-button,
+.icon-button {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.danger-button {
+  background: #fff0f5;
+  color: #b84561;
+}
+
+.metric-card {
+  position: relative;
+  overflow: hidden;
+  border-top-width: 0;
+  padding: 22px;
+}
+
+.metric-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 7px;
+  background: var(--mint);
+}
+
+.metric-card.alert::before {
+  background: var(--rose);
+}
+
+.metric-card.calm::before {
+  background: #82d9aa;
+}
+
+.metric-card.warm::before {
+  background: var(--honey);
+}
+
+.metric-card strong {
+  color: #2f5064;
+}
+
+.patient-list,
+.vaccine-folders {
+  padding: 2px 6px 2px 2px;
+}
+
+.patient-card,
+.vaccine-record {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(219, 233, 237, 0.9);
+}
+
+.patient-card:hover,
+.vaccine-record:hover,
+.vaccine-folder:hover {
+  border-color: rgba(121, 183, 242, 0.45);
+}
+
+.detail-item,
+.history-facts span,
+.change-row,
+.photo-preview,
+.qr-panel,
+.empty-state {
+  background: #f8fcfc;
+  border-color: #dbecef;
+}
+
+.folder-heading {
+  background: linear-gradient(90deg, #f0fcf8, #f7fbff);
+}
+
+.folder-icon {
+  background: linear-gradient(135deg, var(--honey), var(--peach));
+}
+
+.folder-icon::before {
+  background: #ffe8a6;
+}
+
+.vax-card-front .vax-card-banner {
+  background: linear-gradient(135deg, #2d8f86, #79b7f2);
+}
+
+.vax-card-back .vax-card-banner {
+  background: linear-gradient(135deg, #596d93, #f49ab4);
+}
+
+.vax-card {
+  position: relative;
+  min-height: 286px;
+  overflow: hidden;
+  border: 1px solid rgba(105, 177, 197, 0.56);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(239, 252, 249, 0.92) 48%, rgba(232, 245, 255, 0.94)),
+    #ffffff;
+  box-shadow:
+    0 18px 42px rgba(42, 96, 117, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.vax-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(110deg, rgba(55, 177, 151, 0.14), rgba(121, 183, 242, 0.2) 48%, transparent 49%),
+    radial-gradient(circle at 86% 18%, rgba(255, 255, 255, 0.92) 0 34px, transparent 35px);
+  pointer-events: none;
+}
+
+.vax-security-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.38;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 15px, rgba(45, 143, 134, 0.08) 16px),
+    repeating-linear-gradient(90deg, transparent 0 17px, rgba(121, 183, 242, 0.08) 18px);
+  mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+  pointer-events: none;
+}
+
+.vax-card-header,
+.vax-card-body,
+.vax-card-footer,
+.vax-back-list,
+.vax-signature-row {
+  position: relative;
+  z-index: 1;
+}
+
+.vax-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 18px;
+  background: linear-gradient(135deg, #2d8f86 0%, #62c8bd 45%, #79b7f2 100%);
+  color: #ffffff;
+}
+
+.vax-card-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.vax-card-brand div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.vax-card-brand span {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.vax-card-brand strong {
+  overflow: hidden;
+  font-size: 1rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vax-card-emblem {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  min-width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.66);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+.vax-card-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #247b7b;
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 5px 10px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.vax-card-body {
+  display: grid;
+  grid-template-columns: 122px minmax(0, 1fr);
+  gap: 16px;
+  padding: 17px 18px 14px;
+}
+
+.vax-photo-block {
+  display: grid;
+  gap: 8px;
+}
+
+.vax-photo-block span,
+.vax-label {
+  color: #5d788d;
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.vax-photo {
+  width: 122px;
+  height: 142px;
+  border: 3px solid rgba(255, 255, 255, 0.92);
+  border-radius: 8px;
+  background: #edf8fa;
+  box-shadow: 0 8px 18px rgba(28, 82, 103, 0.12);
+}
+
+.vax-identity {
+  min-width: 0;
+}
+
+.vax-identity h3 {
+  margin: 4px 0 8px;
+  color: #17324d;
+  font-size: 1.28rem;
+  line-height: 1.16;
+}
+
+.vax-id-number {
+  width: max-content;
+  max-width: 100%;
+  margin-bottom: 12px;
+  border: 1px solid rgba(45, 143, 134, 0.22);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #247b7b;
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+  padding: 7px 9px;
+}
+
+.vax-field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.vax-field-grid div,
+.vax-back-list div {
+  display: grid;
+  gap: 3px;
+  border: 1px solid rgba(219, 233, 237, 0.86);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.66);
+  padding: 8px 9px;
+}
+
+.vax-field-grid dt,
+.vax-back-list dt {
+  color: #6d8797;
+  font-size: 0.68rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.vax-field-grid dd,
+.vax-back-list dd {
+  margin: 0;
+  color: #17324d;
+  font-size: 0.88rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.vax-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 18px 16px;
+  border-top: 1px solid rgba(122, 178, 196, 0.38);
+  color: #31536a;
+  font-size: 0.78rem;
+  font-weight: 900;
+  padding-top: 12px;
+  text-transform: uppercase;
+}
+
+.vax-back-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 16px 18px 14px;
+}
+
+.vax-card-back .vax-security-pattern {
+  display: block;
+  grid-template-columns: none;
+  gap: 0;
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.vax-card-back .vax-card-header {
+  display: flex;
+  grid-template-columns: none;
+  border-bottom: 0;
+  padding: 15px 18px;
+}
+
+.vax-card-back .vax-card-brand {
+  display: flex;
+  grid-template-columns: none;
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.vax-card-back .vax-card-brand div {
+  grid-template-columns: 1fr;
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.vax-card-back .vax-back-list div {
+  grid-template-columns: 1fr;
+  border-bottom: 0;
+  padding-bottom: 8px;
+}
+
+.vax-card-back .vax-signature-row {
+  display: flex;
+  grid-template-columns: none;
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 0;
+  margin: 0 18px 16px;
+  border-top: 1px solid rgba(122, 178, 196, 0.42);
+  color: #5d788d;
+  font-size: 0.75rem;
+  padding-top: 12px;
+}
+
+.vax-signature-row strong {
+  color: #247b7b;
+  font-family: "Segoe Script", "Brush Script MT", cursive;
+  font-size: 1rem;
+}
+
+.chart-panel canvas {
+  filter: saturate(1.08);
+}
+
+.modal-backdrop {
+  background: rgba(38, 56, 74, 0.42);
+  backdrop-filter: blur(5px);
+}
+
+@media (max-width: 680px) {
+  .topbar {
+    padding: 12px;
+  }
+
+  .auth-card,
+  .panel,
+  .modal-panel {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 980px) {
+  .metric-grid,
+  .content-grid,
+  .visual-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vaccine-content,
+  .vaccine-card-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .page-shell {
+    width: min(100% - 24px, 1220px);
+    padding-top: 14px;
+  }
+
+  .topbar,
+  .overview-band,
+  .panel-header,
+  .patient-card-top,
+  .history-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .metric-grid,
+  .visual-grid,
+  .split-row,
+  .history-facts,
+  .change-row,
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .patient-card {
+    min-height: 150px;
+  }
+
+  .patient-card .card-actions {
+    justify-content: center;
+  }
+
+  .overview-band,
+  .panel,
+  .auth-card {
+    padding: 18px;
+  }
+
+  .patient-list {
+    max-height: none;
+  }
+
+  .vaccine-folders {
+    max-height: none;
+  }
+
+  .folder-heading,
+  .vaccine-record,
+  .vax-card-main,
+  .vax-card-back div {
+    grid-template-columns: 1fr;
+  }
+
+  .vax-card-header,
+  .vax-card-footer,
+  .vax-card-back .vax-signature-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .vax-card-body,
+  .vax-field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vaccine-record {
+    justify-items: start;
+  }
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EpiLink | Vaccine Registration</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="mark-shield"></span>
+          <span class="mark-cross"></span>
+          <span class="mark-nodes"></span>
+        </span>
+        <div>
+          <h1>EpiLink</h1>
+          <p>Tracing Connections. Protecting Communities.</p>
+        </div>
+      </div>
+      <div class="hero-actions protected-only">
+        <button class="ghost-button" type="button" onclick="goDashboard()">Dashboard</button>
+        <button class="icon-button" type="button" onclick="logoutVaccine()">Logout</button>
+      </div>
+    </header>
+
+    <main id="vaccineApp" class="workspace protected-only">
+      <section class="overview-band vaccine-band">
+        <div>
+          <span class="eyebrow">Vaccine Registry</span>
+          <h2>Vaccination Records</h2>
+        </div>
+        <button class="secondary-button" type="button" onclick="loadVaccinePatients()">Refresh</button>
+      </section>
+
+      <section class="content-grid vaccine-content">
+        <article class="panel form-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Vaccine registration</h2>
+              <p>Fill in patient credentials and vaccination details.</p>
+            </div>
+            <button class="ghost-button" type="button" onclick="clearVaccineForm()">Clear</button>
+          </div>
+
+          <form id="vaccineForm" class="stack-form">
+            <input id="vaccinePatientId" type="hidden" />
+            <label>Patient photo<input id="photoInput" type="file" accept="image/*" /></label>
+            <div id="photoPreview" class="photo-preview"></div>
+            <label>Full name<input id="vaccineFullname" type="text" required /></label>
+            <div class="split-row">
+              <label>Age<input id="vaccineAge" type="number" min="0" required /></label>
+              <label>
+                Gender
+                <select id="vaccineGender">
+                  <option>Female</option>
+                  <option>Male</option>
+                  <option>Other</option>
+                  <option>Prefer not to say</option>
+                </select>
+              </label>
+            </div>
+            <label>Birth date<input id="birthDate" type="date" required /></label>
+            <label>Address<input id="address" type="text" required /></label>
+            <label>Place of birth<input id="placeOfBirth" type="text" required /></label>
+            <label>Emergency contact number<input id="emergencyContact" type="tel" required /></label>
+            <div class="split-row">
+              <label>
+                Blood type
+                <select id="bloodType" required>
+                  <option value="">Select</option>
+                  <option>A+</option>
+                  <option>A-</option>
+                  <option>B+</option>
+                  <option>B-</option>
+                  <option>AB+</option>
+                  <option>AB-</option>
+                  <option>O+</option>
+                  <option>O-</option>
+                  <option>Unknown</option>
+                </select>
+              </label>
+              <label>Vaccine received<input id="vaccineType" type="text" placeholder="Pfizer, Moderna, Sinovac" required /></label>
+            </div>
+            <button id="saveVaccineButton" class="primary-button" type="submit">Save registration</button>
+            <p id="vaccineMessage" class="message-text"></p>
+          </form>
+        </article>
+
+        <article class="panel roster-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Vaccine folders</h2>
+              <p>Saved registrations are grouped by received vaccine.</p>
+            </div>
+            <span id="vaccineCount" class="pill">0 records</span>
+          </div>
+          <div class="search-box">
+            <input id="vaccineSearch" type="search" placeholder="Search vaccine records" />
+          </div>
+          <div id="vaccineFolders" class="vaccine-folders"></div>
+        </article>
+      </section>
+    </main>
+
+    <main id="digitalCardView" class="workspace digital-card-view hidden">
+      <section class="digital-card-shell">
+        <div id="publicCardMount" class="card-preview-zone"></div>
+      </section>
+    </main>
+
+    <div id="vaccineModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="vaccineModalTitle">
+      <article class="modal-panel vaccine-modal">
+        <div class="modal-header">
+          <div>
+            <span id="vaccineModalType" class="status-chip">Vaccine</span>
+            <h2 id="vaccineModalTitle">Patient information</h2>
+          </div>
+          <button class="ghost-button icon-only" type="button" onclick="closeVaccineModal()" aria-label="Close vaccine details">x</button>
+        </div>
+        <div id="vaccineModalBody" class="detail-grid"></div>
+        <div class="modal-actions">
+          <button class="primary-button" type="button" onclick="generateVaccineCard()">Generate Vaccine Card</button>
+        </div>
+        <div id="cardMount" class="card-preview-zone"></div>
+      </article>
+    </div>
+  </div>
+
+  <script src="vaccine.js"></script>
+</body>
+</html>
